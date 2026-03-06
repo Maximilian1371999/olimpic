@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Олимпиада по Scratch · Автомастерская (первые 3 задачи)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #2a3d45;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            line-height: 1.5;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 1100px;
+ margin: 0 auto;
+            background: #edf4f0;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.4);
+            padding: 40px 45px;
+            border: 1px solid #95b8b0;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f4e5f;
+            margin-bottom: 8px;
+            border-left: 10px solid #e76f51;
+            padding-left: 25px;
+            text-shadow: 2px 2px 0 #cddcd0;
+        }
+        .subhead {
+            font-size: 1.3rem;
+            color: #2f5e6b;
+            margin-bottom: 30px;
+            margin-top: 5px;
+            padding-left: 35px;
+            font-weight: 400;
+            font-style: italic;
+        }
+        .meta-info {
+            background: #c7d9d4;
+            border-radius: 60px;
+            padding: 15px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+            font-weight: 600;
+            color: #154753;
+            border: 1px dashed #548687;
+        }
+        .meta-info span {
+            background: white;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 1rem;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        .task-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .task-card {
+            background: #f7fbf9;
+            border: 1px solid #acc9c1;
+            border-radius: 32px;
+            padding: 28px 32px;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(35, 80, 70, 0.1);
+        }
+        .task-card:hover {
+            border-color: #e76f51;
+            box-shadow: 0 14px 28px rgba(190, 90, 40, 0.2);
+            background: #ffffff;
+        }
+        .task-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .task-title {
+            font-size: 1.9rem;
+            font-weight: 650;
+            color: #1d5a64;
+            letter-spacing: -0.01em;
+        }
+        .task-score {
+            background: #e76f51;
+            color: white;
+            padding: 7px 22px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 0 #994f39;
+        }
+        .task-condition {
+            font-size: 1.08rem;
+            margin-bottom: 18px;
+            color: #2c4e55;
+        }
+        .task-condition p {
+            margin-top: 12px;
+        }
+        .highlight {
+            background: #e1f0ea;
+            border-radius: 24px;
+            padding: 16px 24px;
+            margin: 18px 0 8px;
+            border-left: 6px solid #e76f51;
+        }
+        .tip {
+            color: #b34e2e;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+        .formula {
+            font-family: 'Courier New', monospace;
+            background: #1f4e5f;
+            color: #f0f9f5;
+            padding: 10px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 15px 0 8px;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            border: 1px solid #e9997a;
+        }
+        .criteria-section {
+            margin-top: 55px;
+            background: #1e555e;
+            background: linear-gradient(145deg, #266d7a, #184b55);
+            border-radius: 36px;
+            padding: 30px 40px;
+            color: white;
+            box-shadow: 0 12px 25px #0c3f47;
+        }
+        .criteria-section h2 {
+            font-size: 2.1rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            border-bottom: 4px solid #f4a261;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+        .criteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1f5d68;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+        }
+        .criteria-table th {
+            background: #c4774e;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 16px 22px;
+            text-align: left;
+        }
+        .criteria-table td {
+            padding: 15px 22px;
+            border-bottom: 1px solid #42938f;
+            color: #f0fcf5;
+        }
+        .criteria-table tr:last-child td {
+            border-bottom: none;
+        }
+        .footer-note {
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+            color: #d4eae3;
+            font-size: 1.1rem;
+            border-top: 2px dashed #e9997a;
+            padding-top: 18px;
+        }
+        ul {
+            margin: 12px 0 10px 25px;
+            color: #1d5a64;
+        }
+        li {
+            margin: 6px 0;
+        }
+        .small-note {
+            background: #f2e5d2;
+            border-radius: 18px;
+            padding: 12px 22px;
+            color: #5c4a2c;
+            margin-top: 15px;
+            border: 1px solid #ce9f7b;
+        }
+        hr {
+            border: 2px solid #adc9c1;
+            margin: 30px 0 15px;
+            border-radius: 5px;
+        }
+        .car-icon {
+            font-size: 1.8rem;
+            margin-right: 8px;
+            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.2));
+        }
+        @media (max-width: 650px) {
+            .container { padding: 20px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🚗 Олимпиада по Scratch <br>«Автомастерская»</h1>
+    <div class="subhead">🔧 первые 3 задачи · 5–7 классы · 45–60 мин ⚙️</div>
+
+    <div class="meta-info">
+        <span>🧰 всего 45 баллов</span>
+        <span>🔩 3 задачи</span>
+        <span>⚖️ взвешивания, циклы, переменные</span>
+        <span>🛠️ тема: автомобильные детали</span>
+    </div>
+
+    <div class="task-grid">
+
+        <!-- ЗАДАЧА 1 · Гайка -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-title"><span class="car-icon">🔩</span> Задача 1 · Одна лёгкая гайка</div>
+                <div class="task-score">10 баллов</div>
+            </div>
+            <div class="task-condition">
+                <p>На верстаке лежат 4 гайки. Все качественные гайки весят <strong>10 грамм</strong>, а одна бракованная (лёгкая) — <strong>1 грамм</strong>. У вас есть весы, которые могут взвесить только <strong>крайнюю левую гайку</strong>. После взвешивания вы можете убрать эту гайку или убрать крайнюю правую.</p>
+            </div>
+            <div class="highlight">
+                <span class="tip">⚙️ Задание:</span> Напишите программу, которая найдёт бракованную лёгкую гайку. Робот может взвешивать и убирать детали только слева или справа.
+            </div>
+            <div class="small-note">
+                💡 <strong>Подсказка:</strong> Если левая гайка тяжёлая (10 г) — она качественная, убираем её. Если лёгкая (1 г) — это брак, убираем правую (поиск завершён).
+            </div>
+        </div>
+
+        <!-- ЗАДАЧА 2 · Колёсные диски -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-title"><span class="car-icon">🛞</span> Задача 2 · Бракованный диск на конвейере</div>
+                <div class="task-score">15 баллов</div>
+            </div>
+            <div class="task-condition">
+                <p>На сборочной линии лежат автомобильные диски (неизвестное количество). Все штампованные диски весят <strong>8 кг</strong>, один литой (бракованный, легче) — <strong>5 кг</strong>. Используйте <strong>цикл</strong>.</p>
+            </div>
+            <div class="highlight">
+                <span class="tip">🛞 Задание:</span> Напишите программу, которая найдёт более лёгкий литой диск. Робот может взвешивать только крайний левый диск и убирать его или крайний правый.
+            </div>
+            <p style="margin-top: 12px; color:#1f5e66;">✔ Программа должна работать для любого количества дисков (от 2 до 20).</p>
+        </div>
+
+        <!-- ЗАДАЧА 3 · Шестерёнки -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-title"><span class="car-icon">⚙️</span> Задача 3 · Самая лёгкая шестерёнка</div>
+                <div class="task-score">20 баллов</div>
+            </div>
+            <div class="task-condition">
+                <p>Все шестерёнки в коробке имеют <strong>разный вес</strong>. Среди них нужно найти <strong>самую лёгкую</strong> (изношенную). Робот может сравнивать вес <strong>первой и последней</strong> шестерёнки и убирать ту, которая тяжелее.</p>
+            </div>
+            <div class="highlight">
+                <span class="tip">🔧 Задание:</span> Реализуйте алгоритм, который гарантированно оставит на столе одну шестерёнку — самую лёгкую.
+            </div>
+            <p><strong>Пример:</strong> веса [120, 85, 200, 60, 145] → осталась шестерёнка весом 60 г.</p>
+        </div>
+    </div>
+
+    <!-- КРИТЕРИИ ОЦЕНКИ (общие) -->
+    <div class="criteria-section">
+        <h2>🧾 Критерии оценки</h2>
+        <table class="criteria-table">
+            <thead>
+                <tr><th>Баллы</th><th>Уровень выполнения</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>0–4</td><td>Программа не работает или не соответствует условию</td></tr>
+                <tr><td>5–8</td><td>Программа работает для частных случаев, но не универсальна</td></tr>
+                <tr><td>9–12</td><td>Алгоритм верен, но есть недочёты (лишние действия, нет цикла там, где нужен)</td></tr>
+                <tr><td>13–15</td><td>Полное решение с оптимальным числом взвешиваний, аккуратный код</td></tr>
+                <tr><td>+3</td><td>Есть пояснения в комментариях, переменные подписаны (бонус)</td></tr>
+            </tbody>
+        </table>
+        <div class="footer-note">
+            🚘 жюри оценивает также логичность и читаемость проекта
+        </div>
+    </div>
+
+    <!-- Дополнительная информация -->
+    <div style="margin-top: 35px; background: #d9e9e3; border-radius: 30px; padding: 22px; border: 1px solid #a3c2b9;">
+        <p style="font-size: 1.2rem; color: #194e57;">🔧 <strong>Рекомендации участникам:</strong> Моделируйте веса деталей числами. Для хранения весов используйте список. В задачах 2 и 3 обязательно применяйте цикл. Можно добавлять спрайты автомобильных деталей для наглядности.</p>
+        <p style="margin-top: 12px;">🛞 Удачи в автомастерской! Первые три задачи — старт к финишу.</p>
+    </div>
+
+    <hr>
+    <div style="text-align: center; color: #386b6b; margin-top: 20px; font-weight: 500;">
+        🧰 Первый шаг · методическая комиссия · вариант «Автомастерская» (первые 3 задачи)
+    </div>
+</div>
+</body>
+</html>
